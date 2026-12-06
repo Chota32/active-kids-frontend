@@ -37,6 +37,9 @@ createApp({
     phoneValid() {
       return /^[0-9]+$/.test(this.phone);
     },
+    cartTotal() {
+      return this.cartItems.reduce((sum, item) => sum + item.price, 0);
+    },
     canCheckout() {
       return this.nameValid && this.phoneValid && this.cart.length > 0;
     }

@@ -19,7 +19,7 @@
       </button>
     </div>
 
-    <!--  LESSONS PAGE  -->
+    <!--  LESSONS PAGE -->
     <div v-if="!showCart">
       <p class="text-muted" v-if="loading">Loading lessons...</p>
       <div class="alert alert-danger" v-if="loadError">{{ loadError }}</div>
@@ -53,7 +53,9 @@
               <p class="mb-1"><strong>Subject:</strong> {{ lesson.topic }}</p>
               <p class="mb-1"><strong>Location:</strong> {{ lesson.location }}</p>
               <p class="mb-1"><strong>Price:</strong> Rs {{ lesson.price }}</p>
-              <p class="mb-1"><strong>Spaces:</strong> {{ lesson.space }}</p>
+              <p class="mb-1"><strong>Spaces:</strong> {{ lesson.space }}
+                <span class="badge bg-danger" v-if="lesson.space === 0">Full</span>
+              </p>
             </div>
             <div class="card-footer">
               <button class="btn btn-primary w-100"

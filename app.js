@@ -13,7 +13,8 @@ createApp({
       name: '',
       phone: '',
       orderMessage: '',
-      loading: true
+      loading: true,
+      loadError: ''
     };
   },
   computed: {
@@ -109,7 +110,10 @@ createApp({
       .then(data => {
         this.lessons = data;
       })
-      .catch(error => console.error('Could not load lessons:', error))
+      .catch(error => {
+        console.error('Could not load lessons:', error);
+        this.loadError = 'Sorry, the lessons could not be loaded. Please refresh the page.';
+      })
       .finally(() => {
         this.loading = false;
       });

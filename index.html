@@ -19,8 +19,10 @@
       </button>
     </div>
 
-    <!-- ==================== LESSONS PAGE ==================== -->
+    <!--  LESSONS PAGE -->
     <div v-if="!showCart">
+      <p class="text-muted" v-if="loading">Loading lessons...</p>
+      <div class="alert alert-danger" v-if="loadError">{{ loadError }}</div>
       <!-- Sort controls -->
       <div class="row mb-4">
         <div class="col-md-3">
@@ -65,7 +67,7 @@
       </div>
     </div>
 
-    <!-- ==================== CART PAGE ==================== -->
+    <!--  CART PAGE -->
     <div v-else>
       <h2 class="mb-3">Shopping Cart</h2>
 

@@ -19,7 +19,7 @@
       </button>
     </div>
 
-    <!--  LESSONS PAGE -->
+    <!--  LESSONS PAGE  -->
     <div v-if="!showCart">
       <p class="text-muted" v-if="loading">Loading lessons...</p>
       <div class="alert alert-danger" v-if="loadError">{{ loadError }}</div>
@@ -69,7 +69,7 @@
       </div>
     </div>
 
-    <!--  CART PAGE  -->
+    <!--  CART PAGE -->
     <div v-else>
       <h2 class="mb-3">Shopping Cart</h2>
 
@@ -113,6 +113,10 @@
       <!-- Confirmation message -->
       <div class="alert alert-success mt-3" v-if="orderMessage">{{ orderMessage }}</div>
     </div>
+
+    <footer class="text-center text-muted mt-5 pt-3 border-top">
+      {{ siteName }} &middot; CST3144 Coursework &middot; M01034342
+    </footer>
 
   </div>
 

@@ -12,7 +12,8 @@ createApp({
       showCart: false,
       name: '',
       phone: '',
-      orderMessage: ''
+      orderMessage: '',
+      loading: true
     };
   },
   computed: {
@@ -108,6 +109,9 @@ createApp({
       .then(data => {
         this.lessons = data;
       })
-      .catch(error => console.error('Could not load lessons:', error));
+      .catch(error => console.error('Could not load lessons:', error))
+      .finally(() => {
+        this.loading = false;
+      });
   }
 }).mount('#app');
